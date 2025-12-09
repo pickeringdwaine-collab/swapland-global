@@ -18,6 +18,21 @@ A clean, responsive personal brand website inspired by garyvaynerchuk.com. Built
 
    npm run preview
 
+4. Initialize git and create a feature branch
+
+   git init
+   git add .
+   git commit -m "feat: scaffold personal brand site (React + Vite + TS)"
+   git branch -M main
+   git checkout -b feature/personal-brand-site
+
+5. Push to GitHub
+
+   git remote add origin https://github.com/your-org/your-repo.git
+   git push -u origin main
+   git push -u origin feature/personal-brand-site
+
+
 ## Customize
 - Update branding in `src/components/Header.tsx` and `src/components/Footer.tsx`.
 - Replace placeholder text and sections across pages in `src/pages/*`.
@@ -26,7 +41,21 @@ A clean, responsive personal brand website inspired by garyvaynerchuk.com. Built
 - Replace Formspree endpoints in Contact and Newsletter pages.
 - Update social links in `src/components/Footer.tsx`.
 - Update SEO defaults in `src/components/SEO.tsx`.
+- Optional: Add analytics (Plausible or GA) and set environment vars in Vercel.
 
+
+## Deployment (Vercel)
+
+- Framework preset: Vite
+- Install command: `npm install`
+- Build command: `npm run build`
+- Output directory: `dist`
+- SPA routing: handled via `vercel.json` fallback
+
+Steps:
+1. Push to GitHub (main + feature branch)
+2. Create a new project in Vercel, select the repo
+3. Use the defaults above and deploy
 
 ## Notes
 - Routing via `react-router-dom`.
