@@ -1,12 +1,17 @@
 import SEO from '../components/SEO'
 
 export default function Newsletter() {
+  function onSubmit() {
+    // Fire a Plausible goal if available
+    // @ts-ignore
+    window.plausible && window.plausible('Newsletter Subscribe')
+  }
   return (
     <section className="prose">
       <SEO title="Newsletter" />
       <h1>Newsletter</h1>
       <p>Get my latest insights on brand, consumer attention, and building in public—straight to your inbox.</p>
-      <form className="form" action="https://formspree.io/f/your-id" method="POST">
+      <form className="form" action="https://formspree.io/f/your-id" method="POST" onSubmit={onSubmit}>
         <label>
           Email
           <input type="email" name="email" required placeholder="you@example.com" />

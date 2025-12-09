@@ -110,6 +110,11 @@ img { max-width: 100%; display: block }
 .prose h1 { font-size: 36px; margin: 0 0 12px }
 .prose p { color: var(--muted) }
 .prose ul { padding-left: 18px }
+.prose pre { background: #121218; padding: 12px; border-radius: 10px; overflow: auto; border: 1px solid var(--border) }
+.prose code { background: #111118; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border) }
+.post h2 { margin-top: 24px }
+.post a { color: var(--brand) }
+
 
 /* Form */
 .form { display: grid; gap: 12px; max-width: 640px }

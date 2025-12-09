@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Books from './pages/Books'
 import Blog from './pages/Blog'
+import BlogPost from './pages/BlogPost'
 import Speaking from './pages/Speaking'
 import Companies from './pages/Companies'
 import Contact from './pages/Contact'
@@ -27,6 +28,7 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/books" element={<Books />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/speaking" element={<Speaking />} />
             <Route path="/companies" element={<Companies />} />
             <Route path="/contact" element={<Contact />} />

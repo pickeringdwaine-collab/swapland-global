@@ -14,7 +14,7 @@ export default function Blog() {
       <h1>Blog</h1>
       <div className="grid grid--3">
         {posts.map(p => (
-          <Card key={p.slug} title={p.title} description={p.description} meta={p.date} href={`#/blog/${p.slug}`} />
+          <Card key={p.slug} title={p.title} description={p.description} meta={p.date} href={`/blog/${p.slug}`} />
         ))}
       </div>
     </section>

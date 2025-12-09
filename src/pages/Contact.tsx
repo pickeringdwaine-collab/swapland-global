@@ -1,9 +1,13 @@
 export default function Contact() {
+  function onSubmit() {
+    // @ts-ignore
+    window.plausible && window.plausible('Contact Submit')
+  }
   return (
     <section className="prose">
       <h1>Contact</h1>
       <p>For speaking, partnerships, or media inquiries, reach out below.</p>
-      <form className="form" action="https://formspree.io/f/your-id" method="POST">
+      <form className="form" action="https://formspree.io/f/your-id" method="POST" onSubmit={onSubmit}>
         <div className="form__row">
           <label>
             Name
