@@ -8,10 +8,10 @@ export type SEOProps = {
 }
 
 export default function SEO({ title, description, image, url }: SEOProps) {
-  const siteName = 'YourName'
-  const defaultTitle = 'YourName — Entrepreneur • Author • Speaker'
+  const siteName = 'JuneCancun.com'
+  const defaultTitle = 'JuneCancun.com — Artist • Creator • Storyteller'
   const t = title ? `${title} | ${siteName}` : defaultTitle
-  const desc = description || 'Personal brand website of YourName.'
+  const desc = description || 'Official website of JuneCancun.'
   const img = image || '/favicon.svg'
   const canonical = url || '/'
   return (

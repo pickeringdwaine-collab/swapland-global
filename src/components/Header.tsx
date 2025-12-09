@@ -7,7 +7,7 @@ export function Header() {
   return (
     <header className="header">
       <div className="container header__inner">
-        <Link to="/" className="logo">YourName</Link>
+        <Link to="/" className="logo logo--brand">JuneCancun.com</Link>
         <button className="nav__toggle" aria-label="Toggle navigation" onClick={() => setOpen(v => !v)}>☰</button>
         <nav className={open ? 'nav is-open' : 'nav'} onClick={() => setOpen(false)}>
           <NavLink to="/about" className={({isActive}) => isActive ? 'nav__link is-active' : 'nav__link'}>About</NavLink>

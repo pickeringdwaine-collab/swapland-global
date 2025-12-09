@@ -7,12 +7,12 @@ import SEO from '../components/SEO'
 export default function Home() {
   return (
     <>
-      <SEO title="Home" description="Entrepreneur • Author • Speaker" />
+      <SEO title="Home" description="Artist • Creator • Storyteller" />
       <Hero
-        title="Empowering entrepreneurs and creators"
-        subtitle="I build companies, write books, and help people win in the long run."
-        ctaText="Subscribe to newsletter"
-        ctaHref="/newsletter"
+        title="JuneCancun"
+        subtitle="Art, culture, and stories that move people."
+        ctaText="Follow on Instagram"
+        ctaHref="https://www.instagram.com/junecancun/reels/"
       />
 
       <Section eyebrow="Featured" title="Recent Content">

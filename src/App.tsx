@@ -12,12 +12,14 @@ import Newsletter from './pages/Newsletter'
 import NotFound from './pages/NotFound'
 import ScrollToTop from './ScrollToTop'
 import { HelmetProvider } from 'react-helmet-async'
+import AnalyticsConsent from './components/AnalyticsConsent'
 
 export default function App() {
   return (
     <HelmetProvider>
       <div className="app">
         <Header />
+        <AnalyticsConsent />
         <ScrollToTop />
         <main className="container">
           <Routes>
