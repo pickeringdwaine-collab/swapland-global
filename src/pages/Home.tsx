@@ -1,6 +1,7 @@
 import Hero from '../components/Hero'
 import Section from '../components/Section'
 import Card from '../components/Card'
+import InstagramEmbed from '../components/InstagramEmbed'
 
 import SEO from '../components/SEO'
 
@@ -38,6 +39,25 @@ export default function Home() {
             loading="lazy"
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           />
+        </div>
+      </Section>
+
+      <Section eyebrow="Instagram" title="Latest Reels">
+        <div className="grid grid--2">
+          <InstagramEmbed url="https://www.instagram.com/junecancun/reel/" />
+          <InstagramEmbed url="https://www.instagram.com/junecancun/reels/" />
+        </div>
+      </Section>
+
+      <Section eyebrow="About" title="About the Artist">
+        <div className="grid grid--2">
+          <div>
+            <p className="muted">JuneCancun blends art, culture, and storytelling into experiences that resonate. This site showcases work-in-progress, thoughts, and creations shaped by community and curiosity.</p>
+            <p className="muted">Follow on Instagram for behind-the-scenes and drops.</p>
+          </div>
+          <div>
+            <Card title="Featured Work" description="Selected pieces and collaborations coming soon." />
+          </div>
         </div>
       </Section>
 

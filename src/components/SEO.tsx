@@ -13,7 +13,8 @@ export default function SEO({ title, description, image, url }: SEOProps) {
   const t = title ? `${title} | ${siteName}` : defaultTitle
   const desc = description || 'Official website of JuneCancun.'
   const img = image || '/og-default.png'
-  const canonical = url || '/'
+  const base = (import.meta as any).env?.VITE_SITE_URL || ''
+  const canonical = base ? `${base}${url || '/'}` : (url || '/')
   return (
     <Helmet>
       <title>{t}</title>
