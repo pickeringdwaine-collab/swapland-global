@@ -52,6 +52,11 @@ VITE_SITE_URL=https://junecancun.com
 VITE_FORMSPREE_CONTACT=https://formspree.io/f/your-contact-id
 VITE_FORMSPREE_NEWSLETTER=https://formspree.io/f/your-newsletter-id
 
+In Vercel, set VITE_SITE_URL per environment:
+- Preview: https://preview.junecancun.com
+- Production: https://junecancun.com
+- Optional Staging: https://staging.junecancun.com (if you add a staging branch/domain)
+
 ## Deployment (Vercel)
 
 - Framework preset: Vite
