@@ -12,7 +12,7 @@ export default function SEO({ title, description, image, url }: SEOProps) {
   const defaultTitle = 'JuneCancun.com — Artist • Creator • Storyteller'
   const t = title ? `${title} | ${siteName}` : defaultTitle
   const desc = description || 'Official website of JuneCancun.'
-  const img = image || '/favicon.svg'
+  const img = image || '/og-default.png'
   const canonical = url || '/'
   return (
     <Helmet>
