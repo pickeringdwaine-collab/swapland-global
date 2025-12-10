@@ -11,7 +11,7 @@ export default function Newsletter() {
       <SEO title="Newsletter" />
       <h1>Newsletter</h1>
       <p>Get my latest insights on brand, consumer attention, and building in public—straight to your inbox.</p>
-      <form className="form" action="https://formspree.io/f/your-id" method="POST" onSubmit={onSubmit}>
+      <form className="form" action={(import.meta as any).env?.VITE_FORMSPREE_NEWSLETTER || 'https://formspree.io/f/your-id'} method="POST" onSubmit={onSubmit}>
         <label>
           Email
           <input type="email" name="email" required placeholder="you@example.com" />

@@ -7,7 +7,7 @@ export default function Contact() {
     <section className="prose">
       <h1>Contact</h1>
       <p>For speaking, partnerships, or media inquiries, reach out below.</p>
-      <form className="form" action="https://formspree.io/f/your-id" method="POST" onSubmit={onSubmit}>
+      <form className="form" action={(import.meta as any).env?.VITE_FORMSPREE_CONTACT || 'https://formspree.io/f/your-id'} method="POST" onSubmit={onSubmit}>
         <div className="form__row">
           <label>
             Name

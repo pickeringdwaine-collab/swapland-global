@@ -44,6 +44,14 @@ A clean, responsive personal brand website inspired by garyvaynerchuk.com. Built
 - Optional: Add analytics (Plausible or GA) and set environment vars in Vercel.
 
 
+## Configuration
+
+Create a .env file (see .env.example):
+
+VITE_SITE_URL=https://junecancun.com
+VITE_FORMSPREE_CONTACT=https://formspree.io/f/your-contact-id
+VITE_FORMSPREE_NEWSLETTER=https://formspree.io/f/your-newsletter-id
+
 ## Deployment (Vercel)
 
 - Framework preset: Vite
