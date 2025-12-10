@@ -8,7 +8,7 @@ type Props = {
 
 export default function Card({ title, description, image, href = '#', meta }: Props) {
   const content = (
-    <article className="card">
+    <article className="card card--elevated">
       {image && <div className="card__media"><img src={image} alt="" /></div>}
       <div className="card__body">
         {meta && <div className="card__meta">{meta}</div>}

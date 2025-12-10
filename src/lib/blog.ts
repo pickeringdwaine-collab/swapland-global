@@ -68,11 +68,31 @@ export async function getPosts(): Promise<Post[]> {
   return entries.sort((a,b) => (b.date || '').localeCompare(a.date || ''))
 }
 
-export async function getPost(slug: string): Promise<{ meta: Post, html: string } | null> {
+export type PostDetail = { meta: Post, html: string, headings: { level: number, text: string, id: string }[], words: number }
+
+export async function getPost(slug: string): Promise<PostDetail | null> {
   const match = Object.entries(files).find(([path]) => path.endsWith(`${slug}.md`))
   if (!match) return null
   const raw = await match[1]()
   const { fm, body } = parseFrontmatter(raw)
+  // Build headings and ids from markdown first
+  const headings: { level: number, text: string, id: string }[] = []
+  body.split('\n').forEach(line => {
+    const m = line.match(/^(#{1,6})\s+(.*)$/)
+    if (m) {
+      const level = m[1].length
+      const text = m[2].trim()
+      const id = text.toLowerCase().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-')
+      headings.push({ level, text, id })
+    }
+  })
+  // Inject ids into headings for HTML output
+  let html = mdToHtml(body)
+  headings.forEach(h => {
+    const re = new RegExp(`<h${h.level}>([^<]+)</h${h.level}>`)
+    html = html.replace(re, `<h${h.level} id="${h.id}">$1</h${h.level}>`)
+  })
+  const words = body.split(/\s+/).filter(Boolean).length
   return {
     meta: {
       slug,
@@ -80,6 +100,8 @@ export async function getPost(slug: string): Promise<{ meta: Post, html: string 
       description: fm.description,
       date: fm.date,
     },
-    html: mdToHtml(body),
+    html,
+    headings,
+    words,
   }
 }
